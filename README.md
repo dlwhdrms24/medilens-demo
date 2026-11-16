@@ -5,6 +5,8 @@
 
 6개월간 진행한 팀 프로젝트 **MediLens**(서버·DB 담당)의 핵심 흐름을, 채용 담당자가 계정 없이 체험할 수 있도록 **개인적으로 다시 구현**했습니다. 팀 서비스(`mymedilens.com`)와 운영 DB와는 완전히 분리되어 있으며 팀 코드·데이터·자격증명을 포함하지 않습니다.
 
+관련 저장소: [portfolio](https://github.com/dlwhdrms24/portfolio) (같은 도메인의 포트폴리오 사이트) · [bing-wallpaper-studio](https://github.com/dlwhdrms24/bing-wallpaper-studio)
+
 ## 무엇을 하는가
 
 ```text
