@@ -1,0 +1,50 @@
+# MediLens 체험 데모. 기존 포트폴리오·팀 서비스와 별도 Compose 프로젝트로 운영한다.
+# 기본: web만 실행 (예시 약봉투 분석 결과는 빌드에 포함되어 키가 필요 없다)
+#   docker compose up -d --no-deps web
+# 실시간 의약품 검색을 켤 때만 api 프로필 포함
+#   docker compose --profile api up -d
+name: medilens-demo
+services:
+  web:
+    image: ${MEDILENS_WEB_IMAGE:-medilens-demo-web:local}
+    build:
+      context: ./web
+      args:
+        VITE_LIVE_SEARCH_ENABLED: ${VITE_LIVE_SEARCH_ENABLED:-false}
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${MEDILENS_WEB_PORT:-18090}:8080'
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 64m
+    pids_limit: 50
+    logging: &logging
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+
+  api:
+    profiles: [api]
+    image: ${MEDILENS_API_IMAGE:-medilens-demo-api:local}
+    build: ./api
+    restart: unless-stopped
+    # 공공데이터 키는 서버의 .env에서만 주입한다. 이미지·저장소에 포함하지 않는다.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TRUST_PROXY_HEADERS: 'true'
+    ports:
+      - '127.0.0.1:${MEDILENS_API_PORT:-18091}:8000'
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    pids_limit: 100
+    logging: *logging

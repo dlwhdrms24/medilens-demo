@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+*.log
+.DS_Store
+
+# 키는 개발 PC·서버의 .env에만 둔다
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# 예시 약봉투 원본 사진 (공개용 사본만 web/public/samples/photos에 커밋)
+sample-photos/*
+!sample-photos/README.md

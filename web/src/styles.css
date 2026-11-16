@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --font-sans:
+    'Pretendard', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: #f1f5f9;
+    color: #0f172a;
+    font-family: var(--font-sans);
+    word-break: keep-all;
+  }
+  :focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    font-weight: 600;
+    transition:
+      background-color 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+    cursor: pointer;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .btn-primary {
+    background: var(--color-brand-600);
+    color: #fff;
+  }
+  .btn-primary:not(:disabled):hover {
+    background: var(--color-brand-700);
+  }
+  .btn-secondary {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+  }
+  .btn-secondary:not(:disabled):hover {
+    border-color: var(--color-brand-300);
+    background: var(--color-brand-50);
+  }
+  .btn-ghost {
+    color: #475569;
+  }
+  .btn-ghost:not(:disabled):hover {
+    background: #e2e8f0;
+  }
+  .btn-danger {
+    border: 1px solid #fecaca;
+    background: #fff;
+    color: #b91c1c;
+  }
+  .btn-danger:not(:disabled):hover {
+    background: #fef2f2;
+  }
+  .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    background: #fff;
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+  }
+  .field-input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.625rem;
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    color: #0f172a;
+  }
+  .field-input:focus {
+    border-color: var(--color-brand-500);
+    outline: 2px solid var(--color-brand-200);
+    outline-offset: 0;
+  }
+  .field-input[aria-invalid='true'] {
+    border-color: #f87171;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+}

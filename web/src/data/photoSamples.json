@@ -1,0 +1,214 @@
+{
+  "samples": [
+    {
+      "id": "pildok-01",
+      "title": "복약안내문 예시 (약 8종)",
+      "description": "약국 정보와 QR을 가린 복약안내문 · 투약량 1 · 6회 · 3일",
+      "image": "samples/photos/pildok-01.jpg",
+      "imageAlt": "약 8종의 이름, 성분, 복약안내, 투약량·횟수·일수가 인쇄된 복약안내문. QR 코드와 약국 로고·상호는 가려져 있다.",
+      "result": {
+        "source": "ocr",
+        "medicines": [
+          {
+            "ocr": {
+              "name": "알마겔정",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "심한 변비나 설사 나타날 경우 전문가와 상의하세요. 철분제 병용시 2시간 이상 간격을 두고 투여하세요."
+            },
+            "official": {
+              "item_seq": "198700430",
+              "item_name": "알마겔정(알마게이트)(수출명:유한가스트라겔정)",
+              "entp_name": "(주)유한양행",
+              "source": "식품의약품안전처 의약품 제품 허가정보"
+            },
+            "candidates": []
+          },
+          {
+            "ocr": {
+              "name": "슈가메트서방정5/100…",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "식사와 함께 1일 1회 복용하세요. 저혈당 증세가 나타날 경우에는 즉시 당분있는 음식을 섭취하세요."
+            },
+            "official": null,
+            "candidates": [
+              {
+                "item_seq": "201508553",
+                "item_name": "슈가메트서방정5/1000밀리그램",
+                "entp_name": "동아에스티(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "202008292",
+                "item_name": "슈가메트서방정 5/1000밀리그램 (수출용)",
+                "entp_name": "동아에스티(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "201508554",
+                "item_name": "슈가메트서방정2.5/850밀리그램",
+                "entp_name": "동아에스티(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              }
+            ]
+          },
+          {
+            "ocr": {
+              "name": "두비메트서방정0.5/10…",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "저녁식사와 함께 복용하세요. 체중증가, 부종, 숨가쁨이 생기면 전문가와 상의하세요."
+            },
+            "official": null,
+            "candidates": [
+              {
+                "item_seq": "201604110",
+                "item_name": "듀비메트서방정0.25/750밀리그램",
+                "entp_name": "(주)종근당",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "201604111",
+                "item_name": "듀비메트서방정0.25/1000밀리그램",
+                "entp_name": "(주)종근당",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "201604112",
+                "item_name": "듀비메트서방정0.5/1000밀리그램",
+                "entp_name": "(주)종근당",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              }
+            ]
+          },
+          {
+            "ocr": {
+              "name": "경동아스피린장용정",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "아스피린에 과민증 있는 경우 전문가에게 알리세요. 코피, 멍, 생리과다 지속되면 전문가와 상의하세요."
+            },
+            "official": {
+              "item_seq": "201309112",
+              "item_name": "경동아스피린장용정",
+              "entp_name": "경동제약(주)",
+              "source": "식품의약품안전처 의약품 제품 허가정보"
+            },
+            "candidates": []
+          },
+          {
+            "ocr": {
+              "name": "리피토정10mg",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "투여 후 떼때로 근육통이 나타날 수 있어요. 간기능 이상징후가 나타날시 전문가와 상의하세요."
+            },
+            "official": {
+              "item_seq": "200410090",
+              "item_name": "리피토정10밀리그램(아토르바스타틴칼슘삼수화물)",
+              "entp_name": "비아트리스코리아(주)",
+              "source": "식품의약품안전처 의약품 제품 허가정보"
+            },
+            "candidates": []
+          },
+          {
+            "ocr": {
+              "name": "에니코프캡슐300mg",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "캡슐",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "식사와 관계없이 일정한 시간에 복용하세요. 긴장, 흥분, 불면, 가슴두근거림 나타날 수 있어요."
+            },
+            "official": null,
+            "candidates": [
+              {
+                "item_seq": "200805990",
+                "item_name": "애니코프캡슐300밀리그램(테오브로민)",
+                "entp_name": "안국약품(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "201805048",
+                "item_name": "지니코프캡슐(테오브로민)",
+                "entp_name": "진양제약(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              },
+              {
+                "item_seq": "201901370",
+                "item_name": "테니코프캡슐300밀리그램(테오브로민)",
+                "entp_name": "한국프라임제약(주)",
+                "source": "식품의약품안전처 의약품 제품 허가정보"
+              }
+            ]
+          },
+          {
+            "ocr": {
+              "name": "다이크로짇정",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "투여초기 소변량 및 소변 횟수가 증가할 수 있어요. 일어나는 경우 천천히 일어나세요. 햇볕을 주의하세요."
+            },
+            "official": {
+              "item_seq": "196000008",
+              "item_name": "다이크로짇정(히드로클로로티아지드)",
+              "entp_name": "(주)유한양행",
+              "source": "식품의약품안전처 의약품 제품 허가정보"
+            },
+            "candidates": []
+          },
+          {
+            "ocr": {
+              "name": "소론도정",
+              "dosage_per_take": 1.0,
+              "dosage_unit": "정",
+              "daily_count": 6,
+              "days": 3,
+              "checked_times": [],
+              "meal_timing": null,
+              "guidance": "전문가와 상의없이 장기간 연용하지 마세요. 위장장애가 나타날 수 있습니다."
+            },
+            "official": {
+              "item_seq": "199602982",
+              "item_name": "소론도정(프레드니솔론)",
+              "entp_name": "(주)유한양행",
+              "source": "식품의약품안전처 의약품 제품 허가정보"
+            },
+            "candidates": []
+          }
+        ],
+        "warnings": [],
+        "sample": true,
+        "model": "gpt-5.4",
+        "analyzed_at": "2026-11-16T18:47:11+09:00"
+      }
+    }
+  ]
+}

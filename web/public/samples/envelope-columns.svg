@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+<rect width="600" height="820" fill="#eef2f7"/>
+<rect x="30" y="24" width="540" height="772" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="2"/>
+<rect x="30" y="24" width="540" height="92" rx="14" fill="#1e40af"/>
+<rect x="30" y="96" width="540" height="20" fill="#1e40af"/>
+<text x="60" y="66" fill="#fff" font-size="28" font-weight="700">복약 안내 · 약봉투</text>
+<text x="60" y="98" fill="#bfdbfe" font-size="15">가상 데모약국 (실제 약국 아님)</text>
+<text x="300" y="150" font-size="15" fill="#475569" text-anchor="middle">환자 ○○○ · 조제일 20XX-XX-XX · 5일분 · 2단</text>
+<line x1="60" y1="168" x2="540" y2="168" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="60" y="190" width="232" height="190" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="76" y="226" font-size="19" font-weight="700" fill="#0f172a">데모펜정 500mg</text>
+<text x="76" y="256" font-size="15" fill="#334155">1회 1정 · 1일 2회</text>
+<text x="76" y="280" font-size="15" fill="#334155">5일분 · 식후</text>
+<rect x="76" y="298" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="124" y="317" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 아침</text>
+<rect x="180" y="298" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="228" y="317" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">점심</text>
+<rect x="76" y="334" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="124" y="353" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 저녁</text>
+<rect x="180" y="334" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="228" y="353" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">취침전</text>
+<rect x="308" y="190" width="232" height="190" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="324" y="226" font-size="19" font-weight="700" fill="#0f172a">샘플위정</text>
+<text x="324" y="256" font-size="15" fill="#334155">1회 1정 · 1일 2회</text>
+<text x="324" y="280" font-size="15" fill="#334155">5일분 · 식전 30분</text>
+<rect x="324" y="298" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="372" y="317" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 아침</text>
+<rect x="428" y="298" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="476" y="317" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">점심</text>
+<rect x="324" y="334" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="372" y="353" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 저녁</text>
+<rect x="428" y="334" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="476" y="353" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">취침전</text>
+<rect x="60" y="400" width="232" height="190" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="76" y="436" font-size="19" font-weight="700" fill="#0f172a">가상슬립정</text>
+<text x="76" y="466" font-size="15" fill="#334155">1회 0.5정 · 1일 1회</text>
+<text x="76" y="490" font-size="15" fill="#334155">5일분 · 자기 전</text>
+<rect x="76" y="508" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="124" y="527" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">아침</text>
+<rect x="180" y="508" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="228" y="527" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">점심</text>
+<rect x="76" y="544" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="124" y="563" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">저녁</text>
+<rect x="180" y="544" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="228" y="563" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 취침전</text>
+<rect x="308" y="400" width="232" height="190" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="324" y="436" font-size="19" font-weight="700" fill="#0f172a">데모비타정</text>
+<text x="324" y="466" font-size="15" fill="#334155">1회 1정 · 1일 1회</text>
+<text x="324" y="490" font-size="15" fill="#334155">5일분 · 식후</text>
+<rect x="324" y="508" width="96" height="28" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="372" y="527" font-size="13" text-anchor="middle" fill="#1d4ed8" font-weight="700">✓ 아침</text>
+<rect x="428" y="508" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="476" y="527" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">점심</text>
+<rect x="324" y="544" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="372" y="563" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">저녁</text>
+<rect x="428" y="544" width="96" height="28" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><text x="476" y="563" font-size="13" text-anchor="middle" fill="#94a3b8" font-weight="400">취침전</text>
+<line x1="300" y1="190" x2="300" y2="590" stroke="#cbd5e1" stroke-dasharray="6 6"/>
+<g transform="translate(300 742) rotate(-8)" opacity=".18"><text font-size="64" font-weight="800" fill="#dc2626" text-anchor="middle">SAMPLE</text></g>
+<text x="300" y="776" font-size="13" fill="#64748b" text-anchor="middle">이 문서는 포트폴리오 데모용으로 만든 가상 샘플입니다.</text>
+
+</svg>
