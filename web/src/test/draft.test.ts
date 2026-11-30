@@ -1,0 +1,46 @@
+import { describe, expect, it } from 'vitest'
+import photoSamples from '../data/photoSamples.json'
+import { bestCandidate, fromExtracted, isValidDraft, commonDays } from '../lib/draft'
+import type { ExtractedMedicine } from '../lib/types'
+
+const medicines = photoSamples.samples[0].result.medicines as ExtractedMedicine[]
+
+describe('실제 약봉투 분석 결과 자동 채우기', () => {
+  it('잘린 이름은 원문과 가장 비슷한 후보를 고른다', () => {
+    const byOcr = (name: string) => medicines.find((medicine) => medicine.ocr.name?.startsWith(name))!
+    const pick = (name: string) => {
+      const medicine = byOcr(name)
+      return bestCandidate(medicine.ocr.name, medicine.candidates)?.item_name
+    }
+    expect(pick('슈가메트')).toBe('슈가메트서방정5/1000밀리그램')
+    expect(pick('두비메트')).toBe('듀비메트서방정0.5/1000밀리그램')
+    expect(pick('에니코프')).toMatch(/^애니코프캡슐300밀리그램/)
+  })
+
+  it('예시의 모든 약이 입력 없이 바로 등록 가능한 상태가 된다', () => {
+    const drafts = medicines.map((medicine) => fromExtracted(medicine, commonDays(medicines)))
+    expect(drafts.every(isValidDraft)).toBe(true)
+    for (const draft of drafts) expect(draft.times).toHaveLength(Number(draft.dailyCount))
+  })
+
+  it('체크된 시간대가 있으면 그대로 쓰고, 모자라면 기본 시간으로 채운다', () => {
+    const base: ExtractedMedicine = {
+      ocr: {
+        name: '테스트정',
+        dosage_per_take: 1,
+        dosage_unit: '정',
+        daily_count: 3,
+        days: 5,
+        checked_times: ['자기 전'],
+        meal_timing: null,
+        guidance: null,
+      },
+      official: null,
+      candidates: [],
+    }
+    const draft = fromExtracted(base)
+    expect(draft.times).toEqual(['08:00', '12:30', '22:00'])
+    expect(draft.autoTimes).toBe(true)
+    expect(fromExtracted({ ...base, ocr: { ...base.ocr, daily_count: 1 } }).times).toEqual(['22:00'])
+  })
+})

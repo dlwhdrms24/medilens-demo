@@ -21,7 +21,7 @@ interface Props {
   allowExclude?: boolean
 }
 
-const MISSING_LABEL = '원문에서 확인되지 않음'
+const MISSING_LABEL = '원문에서 확인되지 않아 기본값을 넣었어요'
 
 export default function MedicineEditor({
   draft,
@@ -95,13 +95,17 @@ export default function MedicineEditor({
                 ...draft,
                 name: event.target.value,
                 needsNameChoice: false,
+                autoName: false,
                 itemSeq: null,
               })
             }
           />
           {missingHint('name')}
           {draft.ocrName && draft.ocrName !== draft.name && (
-            <p className="mt-1 text-xs text-slate-500">원문 인식: {draft.ocrName}</p>
+            <p className="mt-1 text-xs text-slate-500">
+              원문 인식: {draft.ocrName}
+              {draft.autoName && ' → 가장 비슷한 후보로 채웠어요. 아래에서 바꿀 수 있어요.'}
+            </p>
           )}
           {draft.candidates.length > 0 && (
             <div className="mt-2 rounded-lg bg-slate-50 p-3">
@@ -133,6 +137,7 @@ export default function MedicineEditor({
                           name: displayName(candidate.item_name),
                           itemSeq: candidate.item_seq,
                           needsNameChoice: false,
+                          autoName: false,
                         })
                       }
                     >
@@ -273,7 +278,7 @@ export default function MedicineEditor({
                           ? 'border-brand-500 bg-brand-50 text-brand-700'
                           : 'border-slate-300 bg-white text-slate-700'
                       }`}
-                      onClick={() => onChange(togglePreset(draft, preset.time))}
+                      onClick={() => onChange({ ...togglePreset(draft, preset.time), autoTimes: false })}
                     >
                       {preset.label} {preset.time}
                     </button>
@@ -297,13 +302,19 @@ export default function MedicineEditor({
                       onChange={(event) => {
                         const times = [...draft.times]
                         times[index] = event.target.value
-                        onChange({ ...draft, times })
+                        onChange({ ...draft, times, autoTimes: false })
                       }}
                     />
                   </div>
                 ))}
               </div>
             </>
+          )}
+          {draft.autoTimes && draft.times.length > 0 && (
+            <p className="mt-1 flex items-center gap-1 text-xs text-amber-700">
+              <AlertTriangle size={12} aria-hidden="true" /> 원문에 체크된 시간대가 없어 기본 시간으로
+              채웠어요
+            </p>
           )}
           {visible('times') && !disabled && (
             <p id={`${id}-times-error`} className="mt-1 text-sm text-red-700">

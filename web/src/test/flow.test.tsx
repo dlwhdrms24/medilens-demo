@@ -26,18 +26,16 @@ describe('키 없이 동작하는 데모 흐름', () => {
     expect(
       screen.getAllByLabelText('약 이름').map((input) => (input as HTMLInputElement).value),
     ).toEqual(['데모펜정 500mg', '샘플위정', '가상트로캡슐'])
-    // 확인 전에는 저장되지 않는다.
+    // 등록 전에는 저장되지 않고, 확인 체크박스 없이 바로 등록할 수 있다.
     expect(stored()).toBeNull()
+    expect(screen.queryByRole('checkbox', { name: /원문과 비교해 확인/ })).not.toBeInTheDocument()
+    expect(screen.getByText('바로 등록할 수 있습니다.')).toBeInTheDocument()
     const register = screen.getByRole('button', { name: /3개 약 일정 등록/ })
-    await user.click(register)
-    expect(screen.getByText('인식 결과 확인에 체크하면 등록할 수 있습니다.')).toBeInTheDocument()
-    expect(stored()).toBeNull()
 
-    // 값 수정
+    // 필요하면 값을 고칠 수도 있다.
     const firstDays = screen.getAllByLabelText('복용 일수')[0]
     await user.clear(firstDays)
     await user.type(firstDays, '5')
-    await user.click(screen.getByLabelText('인식 결과를 원문과 비교해 확인했습니다'))
     await user.click(register)
 
     expect(await screen.findByRole('heading', { name: '복용 일정' })).toBeInTheDocument()
@@ -65,35 +63,45 @@ describe('키 없이 동작하는 데모 흐름', () => {
     expect(screen.getAllByRole('checkbox')[0]).toBeChecked()
   })
 
-  it('후보를 선택하거나 이름을 수정하기 전에는 등록되지 않는다', async () => {
+  it('가려진 값·이름 후보가 있어도 기본값과 가장 비슷한 후보로 채워 바로 등록된다', async () => {
     const { user } = renderApp('/scan')
     await user.click(screen.getByRole('button', { name: /일부 값이 가려진/ }))
     await screen.findByRole('heading', { name: '인식 결과 확인' }, { timeout: 2000 })
-    expect(screen.getAllByText('원문에서 확인되지 않음').length).toBeGreaterThan(0)
-    expect(screen.getAllByLabelText('복용 일수')[0]).toHaveValue(null)
+    // 무엇을 기본값으로 채웠는지는 표시한다.
+    expect(screen.getAllByText('원문에서 확인되지 않아 기본값을 넣었어요').length).toBeGreaterThan(0)
+    expect(screen.getByText(/가장 비슷한 후보로 채웠어요/)).toBeInTheDocument()
+    expect(screen.getByText('원문에 체크된 시간대가 없어 기본 시간으로 채웠어요')).toBeInTheDocument()
+    expect(screen.getAllByLabelText('약 이름').map((input) => (input as HTMLInputElement).value)).toEqual([
+      '로사펜정 10mg',
+      '데모시럽',
+    ])
+    expect(screen.getByRole('button', { name: /^로사펜정 10mg/ })).toHaveAttribute('aria-pressed', 'true')
 
-    await user.click(screen.getByLabelText('인식 결과를 원문과 비교해 확인했습니다'))
-    // 두 번째 약은 일정에서 제외한다.
-    await user.click(screen.getAllByLabelText('일정에 포함')[1])
-    await user.type(screen.getAllByLabelText('복용 일수')[0], '7')
-    await user.click(screen.getByRole('button', { name: /1개 약 일정 등록/ }))
-    expect(screen.getByText('후보 중 하나를 고르거나 이름을 직접 수정하세요.')).toBeInTheDocument()
-    expect(stored()).toBeNull()
-
-    await user.click(screen.getByRole('button', { name: /^로사펜정 10mg/ }))
-    expect(screen.getByRole('button', { name: /^로사펜정 10mg/ })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-    await user.click(screen.getByRole('button', { name: /1개 약 일정 등록/ }))
+    // 아무것도 입력하지 않고 바로 등록한다.
+    await user.click(screen.getByRole('button', { name: /2개 약 일정 등록/ }))
     await screen.findByRole('heading', { name: '복용 일정' })
     expect(stored().medications).toEqual([
       expect.objectContaining({
         name: '로사펜정 10mg',
         itemSeq: 'SAMPLE-0004',
-        days: 7,
+        days: 3,
         times: ['08:00', '18:30'],
       }),
+      expect.objectContaining({ name: '데모시럽', dosage: 5, unit: 'mL', dailyCount: 1, times: ['08:00'] }),
+    ])
+  })
+
+  it('자동으로 고른 후보는 다른 후보로 바꿀 수 있다', async () => {
+    const { user } = renderApp('/scan')
+    await user.click(screen.getByRole('button', { name: /일부 값이 가려진/ }))
+    await screen.findByRole('heading', { name: '인식 결과 확인' }, { timeout: 2000 })
+    await user.click(screen.getAllByLabelText('일정에 포함')[1])
+    await user.click(screen.getByRole('button', { name: /^로사민정/ }))
+    expect(screen.queryByText(/가장 비슷한 후보로 채웠어요/)).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /1개 약 일정 등록/ }))
+    await screen.findByRole('heading', { name: '복용 일정' })
+    expect(stored().medications).toEqual([
+      expect.objectContaining({ name: '로사민정', itemSeq: 'SAMPLE-0005' }),
     ])
   })
 

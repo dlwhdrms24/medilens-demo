@@ -52,7 +52,9 @@ describe('실제 약봉투 예시', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('실제 AI 분석 결과 · 사전 실행 (test-model)')).toBeInTheDocument()
     expect(screen.getByLabelText('약 이름')).toHaveValue('실제인식정')
-    expect(screen.getByLabelText('복용 일수')).toHaveValue(null)
+    // 일수가 확인되지 않아도 기본값으로 채워 바로 등록할 수 있다.
+    expect(screen.getByLabelText('복용 일수')).toHaveValue(3)
+    expect(screen.getByText('원문에서 확인되지 않아 기본값을 넣었어요')).toBeInTheDocument()
     expect(screen.getByAltText('개인정보를 가린 실제 약봉투 사진').getAttribute('src')).toMatch(
       /samples\/photos\/rx-01\.jpg$/,
     )

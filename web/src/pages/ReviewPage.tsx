@@ -6,6 +6,7 @@ import SampleBadge from '../components/SampleBadge'
 import { useDemo } from '../lib/DemoContext'
 import { isIsoDate, today } from '../lib/dates'
 import {
+  commonDays,
   emptyDraft,
   fromExtracted,
   toMedication,
@@ -48,10 +49,13 @@ function ReviewForm({ mode, scan }: { mode: 'scan' | 'manual'; scan: ScanSession
   const navigate = useNavigate()
   const { addMedications, setScan } = useDemo()
   const [drafts, setDrafts] = useState<DraftMedicine[]>(() =>
-    scan ? scan.result.medicines.map(fromExtracted) : [emptyDraft()],
+    scan
+      ? scan.result.medicines.map((medicine) =>
+          fromExtracted(medicine, commonDays(scan.result.medicines)),
+        )
+      : [emptyDraft()],
   )
   const [startDate, setStartDate] = useState(today)
-  const [confirmed, setConfirmed] = useState(mode === 'manual')
   const [showErrors, setShowErrors] = useState(false)
 
   const included = drafts.filter((draft) => draft.include)
@@ -61,7 +65,10 @@ function ReviewForm({ mode, scan }: { mode: 'scan' | 'manual'; scan: ScanSession
   ).length
   const pendingChoices = included.filter((draft) => draft.needsNameChoice).length
   const startValid = isIsoDate(startDate)
-  const ready = included.length > 0 && invalidCount === 0 && confirmed && startValid
+  const ready = included.length > 0 && invalidCount === 0 && startValid
+  const autoFilled = included.filter(
+    (draft) => draft.autoName || draft.autoTimes || draft.missing.length > 0,
+  ).length
 
   const update = (index: number, draft: DraftMedicine) =>
     setDrafts((current) => current.map((item, position) => (position === index ? draft : item)))
@@ -98,7 +105,8 @@ function ReviewForm({ mode, scan }: { mode: 'scan' | 'manual'; scan: ScanSession
         <div className="space-y-4">
           {scan && (
             <p className="text-slate-600">
-              원문과 비교해 값을 확인하고 필요하면 수정하세요. 확인되지 않은 값은 비워 두었습니다.
+              인식한 값으로 모두 채워 두었으니 <strong>바로 일정 등록</strong>을 누르면 됩니다.
+              원문에서 확인되지 않은 값은 기본값으로 채우고 표시해 두었으니, 원문과 다르면 수정하세요.
             </p>
           )}
           {scan?.result.warnings.map((warning) => (
@@ -158,17 +166,6 @@ function ReviewForm({ mode, scan }: { mode: 'scan' | 'manual'; scan: ScanSession
                 onChange={(event) => setStartDate(event.target.value)}
               />
             </div>
-            {scan && (
-              <label className="flex items-start gap-2 text-sm font-semibold text-slate-800">
-                <input
-                  type="checkbox"
-                  className="mt-0.5 h-5 w-5 shrink-0"
-                  checked={confirmed}
-                  onChange={(event) => setConfirmed(event.target.checked)}
-                />
-                인식 결과를 원문과 비교해 확인했습니다
-              </label>
-            )}
             <p className="text-xs text-slate-500">일정은 이 브라우저에만 저장됩니다.</p>
           </section>
         </div>
@@ -182,9 +179,8 @@ function ReviewForm({ mode, scan }: { mode: 'scan' | 'manual'; scan: ScanSession
               included: included.length,
               invalidCount,
               pendingChoices,
-              confirmed,
               startValid,
-              scan: Boolean(scan),
+              autoFilled,
             })}
           </p>
           <button
@@ -206,23 +202,21 @@ function registerHint({
   included,
   invalidCount,
   pendingChoices,
-  confirmed,
   startValid,
-  scan,
+  autoFilled,
 }: {
   included: number
   invalidCount: number
   pendingChoices: number
-  confirmed: boolean
   startValid: boolean
-  scan: boolean
+  autoFilled: number
 }) {
   if (included === 0) return '일정에 포함할 약을 하나 이상 선택하세요.'
   if (pendingChoices > 0) return `약 이름 후보 ${pendingChoices}건을 선택하거나 직접 수정하세요.`
   if (invalidCount > 0) return `입력을 확인해야 하는 약이 ${invalidCount}개 있습니다.`
   if (!startValid) return '복용 시작일을 선택하세요.'
-  if (scan && !confirmed) return '인식 결과 확인에 체크하면 등록할 수 있습니다.'
-  return '모든 항목을 확인했습니다.'
+  if (autoFilled > 0) return `바로 등록할 수 있습니다. 기본값으로 채운 약 ${autoFilled}개는 표시해 두었어요.`
+  return '바로 등록할 수 있습니다.'
 }
 
 function PreviewPanel({ scan }: { scan: ScanSession }) {
