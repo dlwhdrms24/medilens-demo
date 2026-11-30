@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Loader2, PencilLine, ScanLine, Sparkles } from 'lucide-react'
-import SampleBadge from '../components/SampleBadge'
-import { PHOTO_SAMPLES, SAMPLES, VIRTUAL_SAMPLES, type SampleEnvelope } from '../data/samples'
+import { PHOTO_SAMPLES, type SampleEnvelope } from '../data/samples'
 import { useDemo } from '../lib/DemoContext'
 
 const SAMPLE_DELAY_MS = 700
@@ -14,7 +13,7 @@ export default function ScanPage() {
 
   useEffect(() => {
     if (!pendingSample) return
-    const sample = SAMPLES.find((item) => item.id === pendingSample)!
+    const sample = PHOTO_SAMPLES.find((item) => item.id === pendingSample)!
     const timer = window.setTimeout(() => {
       setScan({
         result: structuredClone(sample.result),
@@ -52,33 +51,21 @@ export default function ScanPage() {
         </p>
       </header>
 
-      {PHOTO_SAMPLES.length > 0 && (
-        <section aria-labelledby="photo-sample-title" className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 id="photo-sample-title" className="text-lg font-bold">
-              실제 약봉투 예시
-            </h2>
-            <span className="badge bg-sky-100 text-sky-800">
-              <Sparkles size={12} aria-hidden="true" />
-              AI 분석 결과 · 사전 실행
-            </span>
-          </div>
-          <p className="text-sm text-slate-600">
-            개인정보를 가린 실제 약봉투 사진을 데모 서버와 별도로 미리 분석해 둔 결과입니다. 인식이
-            틀린 부분은 다음 화면에서 직접 고칠 수 있습니다.
-          </p>
-          {renderList(PHOTO_SAMPLES)}
-        </section>
-      )}
-
-      <section aria-labelledby="sample-title" className="space-y-3">
-        <div className="flex items-center gap-2">
-          <h2 id="sample-title" className="text-lg font-bold">
-            {PHOTO_SAMPLES.length > 0 ? '가상 샘플 (예외 상황)' : '샘플 약봉투'}
+      <section aria-labelledby="photo-sample-title" className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="photo-sample-title" className="text-lg font-bold">
+            실제 약봉투 예시
           </h2>
-          <SampleBadge label="가상 문서" />
+          <span className="badge bg-sky-100 text-sky-800">
+            <Sparkles size={12} aria-hidden="true" />
+            AI 분석 결과 · 사전 실행
+          </span>
         </div>
-        {renderList(VIRTUAL_SAMPLES)}
+        <p className="text-sm text-slate-600">
+          개인정보를 가린 실제 약봉투 사진을 데모 서버와 별도로 미리 분석해 둔 결과입니다. 다음
+          화면에 값이 모두 채워져 있어 바로 일정으로 등록할 수 있습니다.
+        </p>
+        {renderList(PHOTO_SAMPLES)}
       </section>
 
       <p role="status" aria-live="polite" className="text-sm text-slate-600">

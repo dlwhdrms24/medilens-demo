@@ -15,7 +15,7 @@
 
 | 화면           | 하는 일                                                                                                                                                           |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 약봉투 스캔    | 개인정보를 가린 **실제 복약안내문**(AI로 미리 분석) 또는 예외 상황용 **가상 약봉투**를 고릅니다. 사진 업로드는 받지 않습니다.                                     |
+| 약봉투 스캔    | 개인정보를 가린 **실제 복약안내문**(AI로 미리 분석)을 고릅니다. 값이 모두 채워져 바로 등록할 수 있고, 사진 업로드는 받지 않습니다.                                     |
 | 인식 결과 확인 | 원문 이미지와 인식 결과를 나란히 보며 약 이름·1회 복용량·하루 횟수·복용 일수를 고칩니다. 읽지 못한 값은 비워 두고, 비슷한 약 이름은 공식 품목 후보로 보여 줍니다. |
 | 복용 일정      | 복용 시간을 직접 고르고 등록합니다. 날짜별 일정, 복용 체크, 수정·삭제, 데모 데이터 초기화를 제공합니다.                                                           |
 | 의약품 검색    | 약 이름으로 제품명·제조사·출처를 찾습니다. 공식 설명은 품목이 연결된 경우에만 보여 주고, ‘조회 실패’와 ‘결과 없음’을 구분합니다.                                  |
@@ -65,7 +65,7 @@ flowchart LR
 
 ```jsonc
 {
-  "source": "ocr",               // ocr: 실제 AI 분석, sample: 가상 샘플
+  "source": "ocr",               // ocr: 실제 AI 분석
   "model": "gpt-5.4",
   "medicines": [
     {
@@ -93,8 +93,8 @@ web/                        React 프런트엔드 (독립 npm 패키지)
   src/pages/                Home, Scan, Review(결과 확인·직접 입력), Search, Schedule
   src/components/           Layout, MedicineEditor(약 정보 편집), SampleBadge
   src/lib/                  draft(입력 검증·변환), storage(localStorage·날짜별 복용), api, dates
-  src/data/                 photoSamples.json(사전 분석 결과), samples.ts(가상 샘플), sampleMedicines.ts
-  public/samples/           가상 약봉투 SVG, photos/(공개용 예시 사진)
+  src/data/                 photoSamples.json(사전 분석 결과), samples.ts(예시 목록), sampleMedicines.ts
+  public/samples/           photos/(공개용 예시 사진)
   nginx.conf, Dockerfile    컨테이너 Nginx와 이미지
 api/                        Python
   analyze_samples.py        예시 사진 사전 분석 스크립트 (개발 PC 전용)

@@ -44,7 +44,7 @@ describe('실제 약봉투 예시', () => {
     const { user } = renderApp('/scan')
     expect(screen.queryByText(/사진 선택|사진 촬영|업로드 분석/)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: '실제 약봉투 예시' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '가상 샘플 (예외 상황)' })).toBeInTheDocument()
+    expect(screen.queryByText(/가상 샘플/)).not.toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: /감기약 약봉투/ }))
     expect(

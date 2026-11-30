@@ -1,4 +1,4 @@
-// 사전 분석 결과(photoSamples.json)와 가상 샘플이 같은 구조를 사용한다.
+// 사전 분석 결과(photoSamples.json)의 구조.
 // ocr: 원문에서 읽은 값(식별 불가 시 null), official: 공식 데이터에서 연결된 품목.
 export type MealTiming = '식전' | '식후'
 
