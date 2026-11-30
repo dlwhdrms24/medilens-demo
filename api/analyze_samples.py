@@ -134,6 +134,9 @@ async def main() -> int:
             "image": f"samples/photos/{sample_id}.jpg",
             "imageAlt": previous["imageAlt"] if previous else "개인정보를 가린 실제 약봉투 사진",
         }
+        # 데모용 하루 횟수 조정(demoDailyCount)도 JSON에서 직접 지정하면 다시 분석해도 유지된다.
+        if previous and "demoDailyCount" in previous:
+            entry["demoDailyCount"] = previous["demoDailyCount"]
         if not rerun:
             samples.append({**entry, "result": previous["result"]})
             print(f"[유지] {photo.name}")

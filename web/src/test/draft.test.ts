@@ -75,3 +75,15 @@ describe('실제 약봉투 분석 결과 자동 채우기', () => {
     expect(commonDays([covered])).toBe(3)
   })
 })
+
+describe('데모용 하루 횟수 조정', () => {
+  it('AI 분석 원본은 그대로 두고 화면에 넘길 값만 바꾼다', async () => {
+    const { PHOTO_SAMPLES } = await import('../data/samples')
+    const sample = PHOTO_SAMPLES[0]
+    expect(sample.result.medicines.every(({ ocr }) => ocr.daily_count === 3)).toBe(true)
+    expect(sample.result.warnings).toContain(
+      '원문에 인쇄된 횟수(6회)와 달리, 체험하기 쉽도록 하루 3회로 바꿔 채웠습니다.',
+    )
+    expect(medicines.every(({ ocr }) => ocr.daily_count === 6)).toBe(true)
+  })
+})

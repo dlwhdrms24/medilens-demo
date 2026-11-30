@@ -3,9 +3,10 @@
     {
       "id": "pildok-01",
       "title": "복약안내문 예시 (약 8종)",
-      "description": "약국 정보와 QR을 가린 복약안내문 · 투약량 1 · 6회 · 3일",
+      "description": "약국 정보와 QR을 가린 복약안내문 · 약 8종 · 1정씩 하루 3회 · 3일",
       "image": "samples/photos/pildok-01.jpg",
       "imageAlt": "약 8종의 이름, 성분, 복약안내, 투약량·횟수·일수가 인쇄된 복약안내문. QR 코드와 약국 로고·상호는 가려져 있다.",
+      "demoDailyCount": 3,
       "result": {
         "source": "ocr",
         "medicines": [

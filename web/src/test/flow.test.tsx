@@ -35,6 +35,10 @@ describe('키 없이 동작하는 데모 흐름', () => {
       '다이크로짇정',
       '소론도정',
     ])
+    // 원문의 '횟수 6'을 데모에서 하루 3회로 바꿨다는 사실을 알린다.
+    expect(
+      screen.getByText(/원문에 인쇄된 횟수.6회.와 달리, 체험하기 쉽도록 하루 3회로/),
+    ).toBeInTheDocument()
     // 등록 전에는 저장되지 않고, 확인 체크박스 없이 바로 등록할 수 있다.
     expect(stored()).toBeNull()
     expect(screen.queryByRole('checkbox', { name: /원문과 비교해 확인/ })).not.toBeInTheDocument()
@@ -53,18 +57,11 @@ describe('키 없이 동작하는 데모 흐름', () => {
     expect(saved.medications[0]).toMatchObject({
       name: '알마겔정',
       days: 5,
-      dailyCount: 6,
+      dailyCount: 3,
       origin: 'sample',
       startDate: today(),
     })
-    expect(saved.medications[0].times).toEqual([
-      '08:00',
-      '10:30',
-      '13:00',
-      '15:30',
-      '18:30',
-      '22:00',
-    ])
+    expect(saved.medications[0].times).toEqual(['08:00', '12:30', '18:30'])
     // 사진·미확인 결과는 저장하지 않는다.
     expect(JSON.stringify(saved)).not.toMatch(/jpg|blob:|ocr|candidates/)
 
